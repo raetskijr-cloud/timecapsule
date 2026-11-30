@@ -42,10 +42,26 @@ if (PHP_SAPI !== 'cli') {
     });
 }
 
-// Sessions are plain files in storage/sessions/.
+// Sessions are items in a DynamoDB table (SESSIONS_TABLE), so that every app server
+// sees the same login. Without SESSIONS_TABLE (e.g. local Docker) they stay plain files.
+// The handler must be registered before session_start(). Credentials come from the
+// instance role, so no access keys are needed here.
 function start_session(): void
 {
-    session_save_path(ROOT_DIR . '/storage/sessions');
+    $sessionsTable = config('SESSIONS_TABLE');
+    if ($sessionsTable !== null) {
+        $client = new Aws\DynamoDb\DynamoDbClient([
+            'region' => config('AWS_REGION', 'eu-central-1'),
+            'version' => 'latest',
+        ]);
+        $handler = Aws\DynamoDb\SessionHandler::fromClient($client, [
+            'table_name' => $sessionsTable,
+            'session_lifetime' => 7200,
+        ]);
+        session_set_save_handler($handler, true);
+    } else {
+        session_save_path(ROOT_DIR . '/storage/sessions');
+    }
     session_name('timecapsule_session');
     session_set_cookie_params([
         'httponly' => true,
