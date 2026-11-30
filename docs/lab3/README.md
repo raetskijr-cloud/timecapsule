@@ -179,7 +179,7 @@ _Рис. 4.2. `Inbound rules` трёх групп._
 **Выполнено.** `bastion` (`public-b`, публичный IP), `web` (`public-a`, публичный IP, User data из задания), `db` (`private-a`, без IP):
 Amazon Linux 2023, `t3.micro`, ключ `danilaraetchi-keypair`, теги на экземплярах и дисках. SSH настроен в файле `ssh_config`
 (содержимое соответствует `~/.ssh/config`): `Host bastion`, `Host web`, `Host db` с `ProxyJump bastion`, приватный ключ остаётся на ноутбуке.
-Файл отдельный (`ssh -F`), потому что общий `~/.ssh/config` занят другими работами; в журналах команда выглядит как `ssh db`.
+Файл отдельный, потому что общий `~/.ssh/config` занят другими работами. Подключение идёт через обёртку `tools/bin/ssh`, которая подставляет `ssh_config`; в журналах команды записаны как `ssh db`, то есть без явного `-F`.
 `HostName` bastion обновляется после каждого запуска скриптом `tools/update-ssh.sh`.
 
 ![Рис. 5.1](figures/fig-L3-05-1.png)
