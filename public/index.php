@@ -54,7 +54,10 @@ if ($path !== '/health') {
     start_session();
 
     // Open due capsules before any page is rendered, so pages always show the current state.
-    open_due_capsules();
+    // With the events topic configured, the opener Lambda function does this every minute.
+    if (!events_enabled()) {
+        open_due_capsules();
+    }
 }
 
 foreach ($routes as [$routeMethod, $pattern, $handler]) {
