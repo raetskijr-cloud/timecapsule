@@ -287,7 +287,7 @@ _Рис. 10.1. `--dryrun`, настоящий `sync`, пустой повтор�
 
 ### 3.5 Задание 11. Модуль хранения на S3
 
-Коммит [`b09d1a1`](https://github.com/raetskijr-cloud/timecapsule/commit/b09d1a1): `composer require aws/aws-sdk-php` (на `app` во временной копии; на ноутбуке Composer нет, затем `composer.json`
+Коммит [`0bd52a0`](https://github.com/raetskijr-cloud/timecapsule/commit/0bd52a0): `composer require aws/aws-sdk-php` (на `app` во временной копии; на ноутбуке Composer нет, затем `composer.json`
 и `composer.lock` возвращены `scp`), `src/storage.php`, подвал `views/layout.php`, `.env.example` (`S3_BUCKET`, `AWS_REGION`, `PRESIGN_TTL_SECONDS`). Ключей доступа в `.env` нет.
 Модуль: `storage_save()` (`putObject` с `SourceFile`, ключ `uploads/<hex32>.<ext>`, `ContentType` из `mime_content_type`), `storage_delete()` (`deleteObject`),
 `storage_stream()` (302 на подписанный URL на `PRESIGN_TTL_SECONDS`, по умолчанию 300 с, с `ResponseContentType` и `ResponseContentDisposition`), а также `storage_client()`

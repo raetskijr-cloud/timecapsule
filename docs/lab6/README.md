@@ -23,7 +23,7 @@
 | Группа Auto Scaling Части 1 | `lab6-asg` | создано, удалено по заданию (ForceDelete) |
 | Таблица сессий | `timecapsule-dev-sessions`, ключ `id`, TTL `expires`, On-demand | создано, сохранено |
 | Политика сессий | `timecapsule-dev-app-sessions` на `timecapsule-dev-app-role` | создано, прикреплено |
-| Версия приложения с сессиями в DynamoDB | коммит `e5124aa`, выпущен на `app` | выпущено |
+| Версия приложения с сессиями в DynamoDB | коммит `03deaa3`, выпущен на `app` | выпущено |
 | Образ приложения | `timecapsule-dev-app-lab6` `ami-08f3f570edf0a1573` | доступен |
 | Шаблон запуска Части 2 | `timecapsule-dev-app-lt` `lt-03a6af9d97c13e238` | создано, сохранено |
 | Целевая группа Части 2 | `timecapsule-dev-tg` | создано, сохранено (по заданию не удаляется) |

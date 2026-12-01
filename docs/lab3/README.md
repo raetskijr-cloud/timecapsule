@@ -36,7 +36,7 @@
 | Серверы | `timecapsule-dev-bastion` `i-00b98df1a7e3c039b` (`public-b`, `10.14.1.17`); `timecapsule-dev-app` `i-030783e43288ed6cb` (`public-a`, `10.14.0.11`, Elastic IP `63.182.78.191`); `timecapsule-dev-db` `i-07e6ce6c6612196ea` (`private-a`, `10.14.10.165`) |
 | Теги | `Name`, `Project=timecapsule`, `Environment=dev`, `Owner=danilaraetchi`, `Lab=lab3`, `Purpose=coursework` на всех ресурсах, включая диски, AMI и снимок, Elastic IP, зону |
 | Переезд приложения | AMI `timecapsule-dev-app-lab2` из `webserver` ЛР2, `app` из образа, база перенесена `pg_dump` -> `psql` на `db`, образ и снимок удалены |
-| Деплой | `ssh app ./deploy.sh` (через bastion), коммит `873c329`; `deploy.sh` не менялся |
+| Деплой | `ssh app ./deploy.sh` (через bastion), коммит `08d0c60`; `deploy.sh` не менялся |
 | NAT | временный: Часть 1 вручную (команды CLI), задание 13 скриптами `scripts/nat-up.sh`, `scripts/nat-down.sh` |
 | Решение | [ADR-0002](../adr/0002-database-placement.md): база на отдельном сервере в приватной подсети |
 | Состояние на конец работы | `bastion`, `app`, `db` остановлены; `webserver` ЛР2 и `web` завершены; NAT нет; Elastic IP только `timecapsule-dev-app-eip` |
