@@ -12,9 +12,19 @@
 // Do not put personal text or addresses in "data": the topic and the queue are copies of it.
 // docs/events.md describes every event type.
 
-function events_enabled(): bool
+function events_configured(): bool
 {
     return config('EVENTS_TOPIC_ARN') !== null;
+}
+
+// capsule.sealed: ids and the open time, see docs/events.md.
+function events_capsule_sealed(array $capsule): void
+{
+    events_publish('capsule.sealed', [
+        'capsule_id' => (int) $capsule['id'],
+        'user_id' => (int) $capsule['user_id'],
+        'open_at' => to_utc($capsule['open_at'])->format('Y-m-d\TH:i:s\Z'),
+    ]);
 }
 
 // Publish one event. Returns after SNS accepted it, which is fast and does not wait for the mail.

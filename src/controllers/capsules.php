@@ -54,14 +54,10 @@ function capsules_store(): void
 
     // 3. Announce the new capsule. The confirmation e-mail is sent in the background:
     //    the event goes to SNS and the mailer Lambda function writes the notification.
-    if (events_enabled()) {
-        events_publish('capsule.sealed', [
-            'capsule_id' => (int) $capsule['id'],
-            'user_id' => (int) $capsule['user_id'],
-            'open_at' => to_utc($capsule['open_at'])->format('Y-m-d\TH:i:s\Z'),
-        ]);
+    if (events_configured()) {
+        events_capsule_sealed($capsule);
     } else {
-        // Local mode without SNS: "send" the e-mail inside the request (slow, see mailer.php).
+        // Тема не задана: прежняя синхронная отправка.
         $recipient = $capsule['recipient_email'] ?? $user['email'];
         $text = sprintf('Capsule "%s" was sealed for you until %s.', $capsule['title'], format_utc($capsule['open_at']));
         mail_send($capsule, $recipient, $text);
